@@ -1,0 +1,252 @@
+/* Math Pad: one stylesheet for the whole site. Light "graph paper" look. */
+
+:root {
+  --paper: #fcfcfa;
+  --ink: #1f2933;
+  --muted: #69737d;
+  --accent: #2b62c4;
+  --accent-dark: #1f4f9f;
+  --accent-soft: #eef3fc;
+  --card: #ffffff;
+  --border: #e5e3dd;
+  --code-bg: #f4f2ed;
+  --margin-line: #efb3a7;
+  --grid: rgba(43, 98, 196, 0.05);
+  --grid-major: rgba(43, 98, 196, 0.08);
+  --shadow: 0 1px 2px rgba(31, 41, 51, 0.04), 0 6px 18px rgba(31, 41, 51, 0.05);
+  --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, Consolas, "Cascadia Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.6 var(--sans);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.2; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.3rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.2rem; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.hero > *, .two > *, .pad > *, .gallery > * { min-width: 0; }   /* long math scrolls instead of widening the page */
+main section { margin: 56px 0; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; }
+.muted { color: var(--muted); }
+
+/* ---------- Header and footer ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(252, 252, 250, 0.9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.brand { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand:hover { color: var(--ink); }
+.brand-mark { color: var(--accent); }
+nav { display: flex; gap: 22px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; white-space: nowrap; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-footer {
+  margin-top: 72px;
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+  background: rgba(252, 252, 250, 0.9);
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.55em 1.1em;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn.ghost { background: var(--card); color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+/* ---------- Cards ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+}
+/* A notebook-style red margin line down the left side */
+.paper { position: relative; padding-left: 44px; }
+.paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  width: 1px;
+  background: var(--margin-line);
+}
+
+/* ---------- Math output boxes ---------- */
+
+.math-out {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 130px;
+  font-size: 1.3rem;
+  overflow-x: auto;
+}
+.math-out.big { min-height: 260px; font-size: 1.6rem; }
+.math-out mjx-container { margin: 0 !important; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.placeholder { font-size: 1rem; color: var(--muted); font-style: italic; }
+
+/* ---------- Form fields ---------- */
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 0.7em 0.85em;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 1rem/1.5 var(--mono);
+}
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+textarea { display: block; min-height: 260px; resize: vertical; }
+
+/* ---------- Home page ---------- */
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; margin-top: 64px; }
+.try label { display: block; margin: 14px 0 6px; font-size: 0.85rem; color: var(--muted); }
+.small-link { display: inline-block; margin-top: 10px; font-size: 0.9rem; text-decoration: none; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mini { list-style: none; padding: 0; margin: 16px 0 20px; }
+.mini li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px dashed var(--border); }
+.mini li:first-child { border-top: 0; }
+.mini li span { color: var(--muted); }
+.mini code { display: inline-block; min-width: 9em; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
+.formula { display: flex; flex-direction: column; padding: 18px 20px; }
+.formula-math {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  min-height: 92px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 1.05rem;
+  overflow-x: auto;
+}
+.formula-math mjx-container { margin: 0 !important; }
+.formula h3 { margin-bottom: 0.2em; }
+.formula p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.formula .formula-links { margin-top: auto; padding-top: 12px; font-size: 0.88rem; }
+
+/* ---------- Pad pages ---------- */
+
+.pad-intro { margin-top: 48px; margin-bottom: 24px; }
+.pad { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 0; }
+.label, .pad label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: var(--muted); }
+.toolbar { display: flex; gap: 10px; margin-top: 12px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 0.4em 1em;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+
+.table-card { padding: 0; overflow: hidden; }
+.cheat { width: 100%; border-collapse: collapse; }
+.cheat th {
+  padding: 10px 20px;
+  background: #faf9f6;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.cheat td { padding: 8px 20px; border-top: 1px solid var(--border); vertical-align: middle; }
+.cheat td:first-child { width: 55%; }
+.insert { padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+.insert code { display: inline-block; padding: 0.25em 0.5em; transition: background 0.15s; }
+.insert:hover code { background: var(--accent-soft); color: var(--accent-dark); }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 820px) {
+  .hero, .two, .pad { grid-template-columns: 1fr; }
+  .hero { gap: 28px; margin-top: 36px; }
+  textarea { min-height: 160px; }
+  .math-out.big { min-height: 180px; font-size: 1.35rem; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .site-header { position: static; }
+  .site-header .wrap { flex-direction: column; align-items: flex-start; gap: 2px; height: auto; padding-top: 10px; padding-bottom: 10px; }
+  nav { gap: 16px; }
+  main section { margin: 40px 0; }
+  .cheat th, .cheat td { padding-left: 12px; padding-right: 12px; }
+}

@@ -1,128 +1,152 @@
-
 <!DOCTYPE html>
-<html>
-<body>
-
-<h1>Home Page</h1>
-<!-- Here is the 2 links on my site  will add more later some day -->
-<p>Page for converting LaTex </p>
- <a href="TEX.html">LaTeX</a>  
- <p>Page for converting AsciiMath  </p>
- <a href="PAGE.htm">AsciiMath</a> 
- 
- <br /> <br /> <br /> 
-<!-- HERE IS TEXT INPUT!!!-->
-<!DOCTYPE html>
-<html>
-<body>
-
-<h2>Example of Mathjax</h2>
-
-
-
-</body>
-</html>
-<!--END TEXT INPUT -->
-   
-
-<!-- Here is a button -->
-
-
-<!-- MATH DISPLAY-->
-		</style>
-		</head> 
-			<math display="block">
-			  <mi>x</mi>
-			  <mo>=</mo>
-			  <mrow class="MJX-TeXAtom-ORD">
-				<mfrac>
-				  <mrow>
-					<mo>&#x2212;</mo>
-					<mi>b</mi>
-					<mo>&#xB1;</mo>
-					<msqrt>
-					  <msup>
-						<mi>b</mi>
-						<mn>2</mn>
-					  </msup>
-					  <mo>&#x2212;</mo>
-					  <mn>4</mn>
-					  <mi>a</mi>
-					  <mi>c</mi>
-					</msqrt>
-				  </mrow>
-				  <mrow>
-					<mn>2</mn>
-					<mi>a</mi>
-				  </mrow>
-				</mfrac>
-			  </mrow>
-			  <mo>.</mo>
-			</math>
-  <!-- COMMENTS          -->
-  
-</body>
-</html>
-            <!--        <!DOCTYPE html>
-					<html>
-					<head>
-					  <meta charset="utf-8">
-					  <meta name="viewport" content="width=device-width">
-					  <title>Joseph MathJax example</title>
-					  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-					  <script id="MathJax-script" async
-							  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-					  </script>
-					</head>
-					<body>
-					<p>
-					  When \(a \ne 0\), there are two solutions to \(ax^2 + bx + c = 0\) and they are
-					  \[x = {-b \pm \sqrt{b^2-4ac} \over 2a}.\]
-					</p>
-					</body>
-					</html>
--->
-
-
-<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>MathJax AsciiMath Test Page</title>
-<script>
-MathJax = {
-  loader: {load: ['input/asciimath', 'output/chtml']}
-}
-</script>
-<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-<script type="text/javascript" id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/startup.js">
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Pad: type math, see it typeset</title>
+<meta name="description" content="Type an equation in LaTeX or AsciiMath and see it typeset, right in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/mathjax-config.js"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="js/site.js" defer></script>
+</head>
 <body>
 
-<p>When `a != 0`, there are two solutions to `ax^2 + bx + c = 0` and
-they are</p>
-<p style="text-align:center">
-   x = (-b +- sqrt(b^2-4ac))/(2a) .</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.htm"><span class="brand-mark">&radic;</span> Math Pad</a>
+    <nav>
+      <a href="index.htm" aria-current="page">Home</a>
+      <a href="TEX.html">LaTeX Pad</a>
+      <a href="PAGE.htm">AsciiMath Pad</a>
+    </nav>
+  </div>
+</header>
 
+<main class="wrap">
 
-<p style="text-align:center">
-  `x = (-b +- sqrt(b^2-4ac))/(2a) .`
-</p>
+  <section class="hero">
+    <div>
+      <h1>Type math.<br>See it typeset.</h1>
+      <p class="lead">Write an equation in plain text and watch it turn into the kind of math you'd see in a textbook. It all happens right here in your browser: nothing to install, no sign-up.</p>
+      <p class="actions">
+        <a class="btn" href="TEX.html">Open the LaTeX Pad</a>
+        <a class="btn ghost" href="PAGE.htm">Open the AsciiMath Pad</a>
+      </p>
+    </div>
 
+    <div class="card paper try">
+      <div id="try-output" class="math-out"><span class="placeholder">Loading MathJax&hellip;</span></div>
+      <label for="try-input">Try it: change the AsciiMath below</label>
+      <input id="try-input" type="text" value="x = (-b +- sqrt(b^2-4ac))/(2a)" spellcheck="false" autocomplete="off">
+      <a id="try-link" class="small-link" href="PAGE.htm">Open this in the AsciiMath Pad &rarr;</a>
+    </div>
+  </section>
 
+  <section>
+    <h2>Two ways to write math</h2>
+    <div class="two">
+      <div class="card">
+        <h3>LaTeX</h3>
+        <p class="muted">The language of math textbooks and papers. Commands start with a backslash.</p>
+        <ul class="mini">
+          <li><code>\frac{1}{2}</code><span>&rarr;</span>\(\frac{1}{2}\)</li>
+          <li><code>\sqrt{x^2+1}</code><span>&rarr;</span>\(\sqrt{x^2+1}\)</li>
+          <li><code>\pi r^2</code><span>&rarr;</span>\(\pi r^2\)</li>
+        </ul>
+        <a class="btn ghost" href="TEX.html">Open the LaTeX Pad</a>
+      </div>
+      <div class="card">
+        <h3>AsciiMath</h3>
+        <p class="muted">Type it the way you'd key it into a calculator. Quick to pick up.</p>
+        <ul class="mini">
+          <li><code>1/2</code><span>&rarr;</span>`1/2`</li>
+          <li><code>sqrt(x^2+1)</code><span>&rarr;</span>`sqrt(x^2+1)`</li>
+          <li><code>pi r^2</code><span>&rarr;</span>`pi r^2`</li>
+        </ul>
+        <a class="btn ghost" href="PAGE.htm">Open the AsciiMath Pad</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Classic formulas</h2>
+    <p class="muted">Open any of these in a pad to see how it's written, then make it your own.</p>
+
+    <!-- To add a formula: copy one <article>, then change the name, the note,
+         data-tex (the LaTeX version) and data-am (the AsciiMath version). -->
+    <div class="gallery">
+      <article class="card formula"
+               data-tex="x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}"
+               data-am="x = (-b +- sqrt(b^2-4ac))/(2a)">
+        <h3>Quadratic formula</h3>
+        <p>Where a parabola crosses zero.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="a^2 + b^2 = c^2"
+               data-am="a^2 + b^2 = c^2">
+        <h3>Pythagorean theorem</h3>
+        <p>The sides of a right triangle.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="e^{i\pi} + 1 = 0"
+               data-am="e^(i pi) + 1 = 0">
+        <h3>Euler's identity</h3>
+        <p>Five famous numbers in one line.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="\sum_{i=1}^{n} i^3 = \left(\frac{n(n+1)}{2}\right)^2"
+               data-am="sum_(i=1)^n i^3 = ((n(n+1))/2)^2">
+        <h3>Sum of cubes</h3>
+        <p>Add up the first n cubes.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}"
+               data-am="f'(x) = lim_(h->0) (f(x+h)-f(x))/h">
+        <h3>The derivative</h3>
+        <p>The slope of a curve at one point.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}"
+               data-am="int_(-oo)^(oo) e^(-x^2) dx = sqrt(pi)">
+        <h3>Gaussian integral</h3>
+        <p>The area under the bell curve.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="V = IR"
+               data-am="V = IR">
+        <h3>Ohm's law</h3>
+        <p>Voltage, current and resistance.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="V(t) = V_0\left(1 - e^{-t/RC}\right)"
+               data-am="V(t) = V_0(1 - e^(-t/(RC)))">
+        <h3>RC charging</h3>
+        <p>A capacitor charging through a resistor.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="f_0 = \frac{1}{2\pi\sqrt{LC}}"
+               data-am="f_0 = 1/(2pi sqrt(LC))">
+        <h3>LC resonance</h3>
+        <p>The frequency a tank circuit rings at.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Math typeset with <a href="https://www.mathjax.org/">MathJax</a></div>
+</footer>
+
+</body>
 </html>
-
-
-<script type="text/javascript" src="navigation.js"> </script>
-
-
-
- 
- 
-
-
-
-
-
-
-

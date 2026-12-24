@@ -1,90 +1,94 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>MathJax Dynamic Math Test Page</title>
-<!-- Copyright (c) 2010-2019 The MathJax Consortium -->
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!--<script type="text/javascript" src="https://web.stcloudstate.edu/jmshir/Mathjax-2.6-latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>!-->
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-
-<style>
-input {margin-top: .7em}
-.output {
-  border: 1px solid black;
-  padding: 1em;
-  width: auto;
-  position: absolute; top: 0; left: 2em;
-  min-width: 20em;
-}
-.box {position: relative}
-</style>
+<title>LaTeX Pad · Math Pad</title>
+<meta name="description" content="Type LaTeX and see the typeset math as you type.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/mathjax-config.js"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="js/site.js" defer></script>
 </head>
-<body>
+<body data-pad="tex">
 
-<script>
-  //
-  //  Use a closure to hide the local variables from the
-  //  global namespace
-  //
-  (function () {
-    var QUEUE = MathJax.Hub.queue;  // shorthand for the queue
-    var math = null, box = null;    // the element jax for the math output, and the box it's in
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.htm"><span class="brand-mark">&radic;</span> Math Pad</a>
+    <nav>
+      <a href="index.htm">Home</a>
+      <a href="TEX.html" aria-current="page">LaTeX Pad</a>
+      <a href="PAGE.htm">AsciiMath Pad</a>
+    </nav>
+  </div>
+</header>
 
-    //
-    //  Hide and show the box (so it doesn't flicker as much)
-    //
-    var HIDEBOX = function () {box.style.visibility = "hidden"}
-    var SHOWBOX = function () {box.style.visibility = "visible"}
+<main class="wrap">
 
-    //
-    //  Get the element jax when MathJax has produced it.
-    //
-    QUEUE.Push(function () {
-      math = MathJax.Hub.getAllJax("MathOutput")[0];
-      box = document.getElementById("box");
-      SHOWBOX(); // box is initially hidden so the braces don't show
-    });
+  <section class="pad-intro">
+    <h1>LaTeX Pad</h1>
+    <p class="lead">Type LaTeX on the left. The typeset math shows up on the right as you type.</p>
+  </section>
 
-    //
-    //  The onchange event handler that typesets the math entered
-    //  by the user.  Hide the box, then typeset, then show it again
-    //  so we don't see a flash as the math is cleared and replaced.
-    //
-    window.UpdateMath = function (TeX) {
-      QUEUE.Push(
-          HIDEBOX,
-          ["resetEquationNumbers",MathJax.InputJax.TeX],
-          ["Text",math,"\\displaystyle{"+TeX+"}"],
-          SHOWBOX
-      );
-    }
-  })();
-</script>
+  <section class="pad">
+    <div>
+      <label for="source">Your LaTeX</label>
+      <textarea id="source" spellcheck="false" autocomplete="off">\sum_{i=1}^{n} i^3 = \left(\frac{n(n+1)}{2}\right)^2</textarea>
+      <div class="toolbar">
+        <button id="copy" class="btn ghost" type="button">Copy code</button>
+        <button id="clear" class="btn ghost" type="button">Clear</button>
+      </div>
+    </div>
+    <div>
+      <span class="label">Preview</span>
+      <div id="preview" class="card paper math-out big"><span class="placeholder">Loading MathJax&hellip;</span></div>
+    </div>
+  </section>
 
-<p>
-Type some \(\rm\TeX\) code and press RETURN:<br /> 
-<input id="MathInput" size="80" onchange="UpdateMath(this.value)" />
-</p>
+  <section>
+    <h2>Examples</h2>
+    <div class="chips">
+      <button class="chip" type="button" data-example="x = \frac{-b \pm \sqrt{b^2-4ac}}{2a}">Quadratic formula</button>
+      <button class="chip" type="button" data-example="e^{i\pi} + 1 = 0">Euler's identity</button>
+      <button class="chip" type="button" data-example="\sum_{i=1}^{n} i^3 = \left(\frac{n(n+1)}{2}\right)^2">Sum of cubes</button>
+      <button class="chip" type="button" data-example="\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}">Gaussian integral</button>
+      <button class="chip" type="button" data-example="A = \begin{bmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{bmatrix}">Matrix</button>
+      <button class="chip" type="button" data-example="f_0 = \frac{1}{2\pi\sqrt{LC}}">LC resonance</button>
+    </div>
+  </section>
 
-<p>You typed:</p>
-<div class="box" id="box" style="visibility:hidden">
-<div id="MathOutput" class="output">$${}$$</div>
-</div>
+  <section>
+    <h2>Cheat sheet</h2>
+    <p class="muted">Click any code to drop it into the pad at the cursor.</p>
+    <div class="card table-card">
+      <table class="cheat">
+        <thead><tr><th>Type this</th><th>Get this</th></tr></thead>
+        <tbody>
+          <tr><td><button class="insert" type="button"><code>x^2</code></button></td><td>\(x^2\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>x_{n+1}</code></button></td><td>\(x_{n+1}\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\frac{a}{b}</code></button></td><td>\(\displaystyle\frac{a}{b}\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\sqrt{x}</code></button></td><td>\(\sqrt{x}\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\sqrt[3]{x}</code></button></td><td>\(\sqrt[3]{x}\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\pi \theta \omega \Omega</code></button></td><td>\(\pi\)&ensp;\(\theta\)&ensp;\(\omega\)&ensp;\(\Omega\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\pm \le \ge \ne \approx \infty</code></button></td><td>\(\pm\)&ensp;\(\le\)&ensp;\(\ge\)&ensp;\(\ne\)&ensp;\(\approx\)&ensp;\(\infty\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\sum_{i=1}^{n} i</code></button></td><td>\(\displaystyle\sum_{i=1}^{n} i\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\int_0^1 x\,dx</code></button></td><td>\(\displaystyle\int_0^1 x\,dx\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\lim_{x \to \infty} \frac{1}{x}</code></button></td><td>\(\displaystyle\lim_{x \to \infty} \frac{1}{x}\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\vec{F} = m\vec{a}</code></button></td><td>\(\vec{F} = m\vec{a}\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\left( \frac{a}{b} \right)^2</code></button></td><td>\(\displaystyle\left( \frac{a}{b} \right)^2\)</td></tr>
+          <tr><td><button class="insert" type="button"><code>\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}</code></button></td><td>\(\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix}\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Prefer calculator-style typing? Try the <a href="PAGE.htm">AsciiMath Pad</a>.</p>
+  </section>
 
-<script>
-  //
-  //  IE doesn't fire onchange events for RETURN, so
-  //   use onkeypress to do a blur (and refocus) to
-  //   force the onchange to occur
-  //
-  if (MathJax.Hub.Browser.isMSIE) {
-    MathInput.onkeypress = function () {
-      if (window.event && window.event.keyCode === 13) {this.blur(); this.focus()}
-    }
-  }
-</script>
-<!--strcat("\\begin{bmatrix}\n",strrep(strrep(mat2str(A)," "," & "), ...";"," \\\\\n")(2:end-1),"\n\\end{bmatrix}\n")-->
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Math typeset with <a href="https://www.mathjax.org/">MathJax</a></div>
+</footer>
+
 </body>
 </html>

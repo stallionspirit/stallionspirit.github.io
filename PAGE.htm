@@ -1,127 +1,94 @@
-<!doctype html>
-<html lang=en-US>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-	<meta charset=UTF-8>
-	<title>AsciiMath FOR ECE 390 PROJECT </title>
-	<script>
-		window.MathJax = {
-				"fast-preview": {
-       					disabled: true
-				},
-				AuthorInit: function() {
-					MathJax.Hub.Register.StartupHook('End', function() {
-						MathJax.Hub.processSectionDelay = 0
-						var demoSource = document.getElementById('demoSource')
-						var demoRendering = document.getElementById('demoRendering')
-						var math = MathJax.Hub.getAllJax('demoRendering')[0]
-						demoSource.addEventListener('input', function() {
-							MathJax.Hub.Queue(['Text', math, demoSource.value])
-						})
-					})
-				}
-			}
-	</script>
-	
-	
-	
-	<!--async  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">!-->
-	<!--async  src="https://web.stcloudstate.edu/jmshir/Mathjax-2.6-latest/MathJax.js?config=AM_CHTML-full.js">!-->
-	<script 
-		async  src="MathJax-2.6-latest/MathJax.js?config=TeX-MML-AM_CHTML">
-    </script>
-  <!-- A link has to be made to "AM_CHTML-full.js" for MathJax to work.  -->
-  <!-- The "?config=" is telling mathjax to look in the "config" file for "AM_CHTML-full.js" which is stored inside "MathJax-2.6-letest" -->
-  <!-- Everything up to the "?config should be the url to the server where the file MathJax.js is stored.  -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsciiMath Pad · Math Pad</title>
+<meta name="description" content="Type AsciiMath and see the typeset math as you type.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/mathjax-config.js"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="js/site.js" defer></script>
+</head>
+<body data-pad="asciimath">
 
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.htm"><span class="brand-mark">&radic;</span> Math Pad</a>
+    <nav>
+      <a href="index.htm">Home</a>
+      <a href="TEX.html">LaTeX Pad</a>
+      <a href="PAGE.htm" aria-current="page">AsciiMath Pad</a>
+    </nav>
+  </div>
+</header>
 
+<main class="wrap">
 
+  <section class="pad-intro">
+    <h1>AsciiMath Pad</h1>
+    <p class="lead">Type math the way you'd key it into a calculator. The typeset version shows up on the right as you type.</p>
+  </section>
 
+  <section class="pad">
+    <div>
+      <label for="source">Your AsciiMath</label>
+      <textarea id="source" spellcheck="false" autocomplete="off">x^4 + sqrt((x+3)^3)</textarea>
+      <div class="toolbar">
+        <button id="copy" class="btn ghost" type="button">Copy code</button>
+        <button id="clear" class="btn ghost" type="button">Clear</button>
+      </div>
+    </div>
+    <div>
+      <span class="label">Preview</span>
+      <div id="preview" class="card paper math-out big"><span class="placeholder">Loading MathJax&hellip;</span></div>
+    </div>
+  </section>
 
-	<!--
-	<script async
-	src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=AM_CHTML-full">
-	
-	
-	
-File failed to load: https://web.stcloudstate.edu/jmshir/Mathjax-2.6-latest/jax/output/CommonHTML/fonts/TeX/fontdata.js
-Input:
-sum_(i=1)^n i^3=((n(n+1))/2)^2
-Rendering:
-[Math Processing Error]
+  <section>
+    <h2>Examples</h2>
+    <div class="chips">
+      <button class="chip" type="button" data-example="x = (-b +- sqrt(b^2-4ac))/(2a)">Quadratic formula</button>
+      <button class="chip" type="button" data-example="e^(i pi) + 1 = 0">Euler's identity</button>
+      <button class="chip" type="button" data-example="sum_(i=1)^n i^3 = ((n(n+1))/2)^2">Sum of cubes</button>
+      <button class="chip" type="button" data-example="int_(-oo)^(oo) e^(-x^2) dx = sqrt(pi)">Gaussian integral</button>
+      <button class="chip" type="button" data-example="A = [[1,2],[3,4]]">Matrix</button>
+      <button class="chip" type="button" data-example="f_0 = 1/(2pi sqrt(LC))">LC resonance</button>
+    </div>
+  </section>
 
+  <section>
+    <h2>Cheat sheet</h2>
+    <p class="muted">Click any code to drop it into the pad at the cursor.</p>
+    <div class="card table-card">
+      <table class="cheat">
+        <thead><tr><th>Type this</th><th>Get this</th></tr></thead>
+        <tbody>
+          <tr><td><button class="insert" type="button"><code>x^2</code></button></td><td>`x^2`</td></tr>
+          <tr><td><button class="insert" type="button"><code>x_(n+1)</code></button></td><td>`x_(n+1)`</td></tr>
+          <tr><td><button class="insert" type="button"><code>a/b</code></button></td><td>`a/b`</td></tr>
+          <tr><td><button class="insert" type="button"><code>sqrt(x)</code></button></td><td>`sqrt(x)`</td></tr>
+          <tr><td><button class="insert" type="button"><code>root(3)(x)</code></button></td><td>`root(3)(x)`</td></tr>
+          <tr><td><button class="insert" type="button"><code>pi theta omega Omega</code></button></td><td>`pi`&ensp;`theta`&ensp;`omega`&ensp;`Omega`</td></tr>
+          <tr><td><button class="insert" type="button"><code>+- &lt;= &gt;= != ~~ oo</code></button></td><td>`+-`&ensp;`&lt;=`&ensp;`&gt;=`&ensp;`!=`&ensp;`~~`&ensp;`oo`</td></tr>
+          <tr><td><button class="insert" type="button"><code>sum_(i=1)^n i</code></button></td><td>`sum_(i=1)^n i`</td></tr>
+          <tr><td><button class="insert" type="button"><code>int_0^1 x dx</code></button></td><td>`int_0^1 x dx`</td></tr>
+          <tr><td><button class="insert" type="button"><code>lim_(x-&gt;oo) 1/x</code></button></td><td>`lim_(x-&gt;oo) 1/x`</td></tr>
+          <tr><td><button class="insert" type="button"><code>vec F = m vec a</code></button></td><td>`vec F = m vec a`</td></tr>
+          <tr><td><button class="insert" type="button"><code>(a/b)^2</code></button></td><td>`(a/b)^2`</td></tr>
+          <tr><td><button class="insert" type="button"><code>[[a,b],[c,d]]</code></button></td><td>`[[a,b],[c,d]]`</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Want the textbook standard? Try the <a href="TEX.html">LaTeX Pad</a>.</p>
+  </section>
 
+</main>
 
--->
-
-
-	<link
-		rel=icon
-		href=img/favicon.ico
-		sizes="16x16 32x32 48x48 64x64 128x128"
-		type=image/x-icon>
-	<link href=http://fonts.googleapis.com/css?family=Quicksand
-			rel=stylesheet type=text/css>
-	<link rel=stylesheet href=css/screen.css>
-	<meta name=viewport
-			content="width=device-width, initial-scale=0.8,
-			minimum-scale=0.8, maximum-scale=10">
-	</head>
-<body>
-
-
-
-
-
-
-<article>
-<section id="about">
-
-
-
-	<!-- <div class="leftColumn"> -->
-		<!-- <label for="demoSource">Input:</label> -->
-		<!-- <br/> -->
-
-		<textarea class="ioArea" id="demoSource">Please type somthing in here: </textarea> 
-		<!-- The "Please type somthing in here:" is the initial value put into the type box -->
-	</div>
-
-	<div class="rightColumn">
-		<label for="demoRendering">Rendering:</label>
-		<br/>
-
-		<div class="ioArea" id="demoRendering">
-			`x^4 +sqrt((x+3)^3)`
-			<!-- The "`x^4 +sqrt((x+3)^3)`" is the initial expression that is rendered." -->
-		</div>
-	</div>
-</section>
-
-
-
-	<ol>
-		
-		
-	</ol>
-</section>
-
-<section id="syntax">
-
-
-
-<table>
-	
-	
-
-	
-
-
-
-</section>
-
-</article>
-</div>
-
+<footer class="site-footer">
+  <div class="wrap">Math typeset with <a href="https://www.mathjax.org/">MathJax</a></div>
+</footer>
 
 </body>
 </html>
