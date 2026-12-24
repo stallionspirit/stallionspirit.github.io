@@ -71,7 +71,7 @@
   </section>
 
   <section>
-    <h2>Classic formulas</h2>
+    <h2>Math classics</h2>
     <p class="muted">Open any of these in a pad to see how it's written, then make it your own.</p>
 
     <!-- To add a formula: copy one <article>, then change the name, the note,
@@ -118,6 +118,20 @@
         <h3>Gaussian integral</h3>
         <p>The area under the bell curve.</p>
       </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Physics and electronics</h2>
+    <p class="muted">One famous equation, plus the formulas you reach for at the workbench.</p>
+
+    <div class="gallery">
+      <article class="card formula"
+               data-tex="E = mc^2"
+               data-am="E = mc^2">
+        <h3>Mass&ndash;energy equivalence</h3>
+        <p>A little mass holds a lot of energy.</p>
+      </article>
 
       <article class="card formula"
                data-tex="V = IR"
@@ -127,10 +141,45 @@
       </article>
 
       <article class="card formula"
+               data-tex="P = IV = I^2 R = \frac{V^2}{R}"
+               data-am="P = IV = I^2 R = V^2/R">
+        <h3>Electrical power</h3>
+        <p>How many watts a part is burning.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="\frac{1}{R_T} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots"
+               data-am="1/R_T = 1/R_1 + 1/R_2 + cdots">
+        <h3>Resistors in parallel</h3>
+        <p>The total is always less than the smallest one.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="V_{\text{out}} = V_{\text{in}} \, \frac{R_2}{R_1 + R_2}"
+               data-am='V_"out" = V_"in" R_2/(R_1 + R_2)'>
+        <h3>Voltage divider</h3>
+        <p>Two resistors make a smaller voltage.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="R = \frac{V_{\text{supply}} - V_{\text{LED}}}{I_{\text{LED}}}"
+               data-am='R = (V_"supply" - V_"LED")/I_"LED"'>
+        <h3>LED series resistor</h3>
+        <p>Pick the resistor that sets an LED's current.</p>
+      </article>
+
+      <article class="card formula"
                data-tex="V(t) = V_0\left(1 - e^{-t/RC}\right)"
                data-am="V(t) = V_0(1 - e^(-t/(RC)))">
         <h3>RC charging</h3>
         <p>A capacitor charging through a resistor.</p>
+      </article>
+
+      <article class="card formula"
+               data-tex="f_c = \frac{1}{2\pi RC}"
+               data-am="f_c = 1/(2pi RC)">
+        <h3>RC filter cutoff</h3>
+        <p>Where a simple RC filter starts to roll off.</p>
       </article>
 
       <article class="card formula"
